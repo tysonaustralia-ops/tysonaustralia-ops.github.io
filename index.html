@@ -200,6 +200,14 @@
       line-height: 1.7;
     }
 
+
+    /* Android notice banner */
+    :root { --bn-h: 0px; }
+    #android-notice { position: fixed; top: 0; left: 0; right: 0; z-index: 101; background: #C9A84C; color: #0a0a0a; padding: 10px 48px 10px 20px; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.45; text-align: center; }
+    #android-notice b { font-weight: 700; }
+    #android-notice .an-time { display: block; font-size: 12px; opacity: 0.75; margin-top: 2px; }
+    #android-notice button { position: absolute; right: 12px; top: 8px; background: none; border: 0; color: #0a0a0a; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 6px; }
+    nav { top: var(--bn-h); }
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -759,6 +767,16 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+
+  <div id="android-notice" role="status">
+    <b>Android players:</b> we know some of you are seeing a "Saved game could not be opened" message. We have sent an update to Google Play to resolve it, and it will reach you shortly. Please don't uninstall the game or tap Start New Game in the meantime.
+    <span class="an-time">Posted Saturday 12 December 2026, 8:50 am AEDT</span>
+    <button type="button" aria-label="Close notice" onclick="document.getElementById('android-notice').style.display='none';document.documentElement.style.setProperty('--bn-h','0px');">&times;</button>
+  </div>
+  <script>
+    (function(){ function f(){ var b=document.getElementById('android-notice'); if(b&&b.style.display!=='none') document.documentElement.style.setProperty('--bn-h', b.offsetHeight+'px'); } f(); window.addEventListener('resize', f); window.addEventListener('load', f); })();
+  </script>
+
 
   <nav>
     <div class="nav-logo" onclick="gtag('event','click',{event_category:'nav',event_label:'logo'})">
